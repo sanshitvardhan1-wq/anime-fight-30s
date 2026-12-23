@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="js/engine.js"></script>
+    <style>
+      :root {
+        --ground: #000000;
+        --ink: #ffffff;
+        --kairo-gold: #ffd166;
+        --vexis-crimson: #ff2e4c;
+        --font-display: sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .stage-layer {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+      }
+      canvas {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+      #layer-captions {
+        position: absolute;
+        left: 192px;
+        right: 192px;
+        bottom: 112px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 20;
+      }
+      .caption-line {
+        position: absolute;
+        bottom: 0;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 54px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        opacity: 0;
+      }
+      .caption-word {
+        display: inline-block;
+        margin: 0 8px;
+        color: #cbd5e1;
+        transition: none;
+      }
+      .caption-line.vexis .caption-word {
+        -webkit-text-stroke: 3px var(--vexis-crimson);
+        text-shadow: 0 4px 18px rgba(255, 46, 76, 0.75);
+      }
+      .caption-line.vexis .caption-word.active {
+        color: #ffffff;
+        transform: scale(1.12);
+      }
+      .caption-line.kairo .caption-word {
+        -webkit-text-stroke: 3px var(--kairo-gold);
+        text-shadow: 0 4px 18px rgba(255, 209, 102, 0.75);
+      }
+      .caption-line.kairo .caption-word.active {
+        color: #ffffff;
+        transform: scale(1.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="layer-bg"
+        class="clip stage-layer"
+        data-start="0"
+        data-duration="30"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-layout-allow-overlap="true"
+        style="z-index: 1"
+      >
+        <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+      </div>
+
+      <div
+        id="layer-characters"
+        class="clip stage-layer"
+        data-start="0"
+        data-duration="30"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-layout-allow-overlap="true"
+        style="z-index: 2"
+      >
+        <canvas id="char-canvas" width="1920" height="1080"></canvas>
+      </div>
+
+      <div
+        id="layer-fx"
+        class="clip stage-layer"
+        data-start="0"
+        data-duration="30"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-layout-allow-overlap="true"
+        style="z-index: 3"
+      >
+        <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+      </div>
+
+      <div
+        id="layer-captions"
+        class="clip"
+        data-start="0"
+        data-duration="30"
+        data-track-index="3"
+        data-track-kind="captions"
+        data-layout-allow-overlap="true"
+        style="z-index: 20"
+      >
+        <div id="cap-vexis" class="caption-line vexis">
+          <span class="caption-word" data-s="4.30" data-e="4.56">Blink</span>
+          <span class="caption-word" data-s="4.56" data-e="4.82">once...</span>
+          <span class="caption-word" data-s="5.02" data-e="5.10">and</span>
+          <span class="caption-word" data-s="5.10" data-e="5.20">I'll</span>
+          <span class="caption-word" data-s="5.20" data-e="5.32">cut</span>
+          <span class="caption-word" data-s="5.32" data-e="5.48">the</span>
+          <span class="caption-word" data-s="5.48" data-e="5.62">sky</span>
+          <span class="caption-word" data-s="5.62" data-e="5.76">in</span>
+          <span class="caption-word" data-s="5.76" data-e="5.96">half!</span>
+        </div>
+        <div id="cap-kairo" class="caption-line kairo">
+          <span class="caption-word" data-s="15.80" data-e="16.08">You're</span>
+          <span class="caption-word" data-s="16.08" data-e="16.26">already</span>
+          <span class="caption-word" data-s="16.26" data-e="16.52">losing</span>
+          <span class="caption-word" data-s="16.52" data-e="16.74">your</span>
+          <span class="caption-word" data-s="16.74" data-e="16.86">balance.</span>
+        </div>
+      </div>
+
+      <audio
+        id="master-audio"
+        class="clip"
+        src="assets/audio/master_mix.wav"
+        data-start="0"
+        data-duration="30"
+        data-track-index="4"
+      ></audio>
+    </div>
+
+    <script>
+      const vexisLine = document.getElementById("cap-vexis");
+      const kairoLine = document.getElementById("cap-kairo");
+      const wordEls = Array.from(document.querySelectorAll(".caption-word"));
+
+      function updateCaptions(t) {
+        vexisLine.style.opacity = t >= 4.28 && t <= 6.15 ? "1" : "0";
+        kairoLine.style.opacity = t >= 15.78 && t <= 17.20 ? "1" : "0";
+        for (const el of wordEls) {
+          const s = parseFloat(el.dataset.s);
+          const e = parseFloat(el.dataset.e);
+          if (t >= s && t <= e + 0.08) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(
+        state,
+        {
+          t: 30,
+          duration: 30,
+          ease: "none",
+          onUpdate: () => {
+            if (typeof window.renderAnimeFrame === "function") {
+              window.renderAnimeFrame(state.t);
+            }
+            updateCaptions(state.t);
+          },
+        },
+        0
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

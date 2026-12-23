@@ -1,0 +1,108 @@
+{
+  "lines": [
+    {
+      "id": "cap-vexis",
+      "speaker": "VEXIS",
+      "color": "#ff2e4c",
+      "start": 4.3,
+      "end": 6.149,
+      "text": "Blink once... and I'll cut the sky in half!",
+      "words": [
+        {
+          "word": "Blink",
+          "start": 4.3,
+          "end": 4.56,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "once,",
+          "start": 4.56,
+          "end": 4.82,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "and",
+          "start": 5.02,
+          "end": 5.1,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "I'll",
+          "start": 5.1,
+          "end": 5.2,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "cut",
+          "start": 5.2,
+          "end": 5.32,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "the",
+          "start": 5.32,
+          "end": 5.48,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "sky",
+          "start": 5.48,
+          "end": 5.62,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "in",
+          "start": 5.62,
+          "end": 5.76,
+          "speaker": "VEXIS"
+        },
+        {
+          "word": "half.",
+          "start": 5.76,
+          "end": 5.96,
+          "speaker": "VEXIS"
+        }
+      ]
+    },
+    {
+      "id": "cap-kairo",
+      "speaker": "KAIRO",
+      "color": "#ffd166",
+      "start": 15.8,
+      "end": 17.209,
+      "text": "You're already losing your balance.",
+      "words": [
+        {
+          "word": "You're",
+          "start": 15.8,
+          "end": 16.08,
+          "speaker": "KAIRO"
+        },
+        {
+          "word": "already",
+          "start": 16.08,
+          "end": 16.26,
+          "speaker": "KAIRO"
+        },
+        {
+          "word": "losing",
+          "start": 16.26,
+          "end": 16.52,
+          "speaker": "KAIRO"
+        },
+        {
+          "word": "your",
+          "start": 16.52,
+          "end": 16.74,
+          "speaker": "KAIRO"
+        },
+        {
+          "word": "balance.",
+          "start": 16.74,
+          "end": 16.86,
+          "speaker": "KAIRO"
+        }
+      ]
+    }
+  ]
+}
